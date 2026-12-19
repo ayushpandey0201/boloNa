@@ -16,8 +16,9 @@ The Markdown sources are in [`docs/kb/`](kb/). Edit those, then regenerate the P
 ## 2. Agent tab
 
 - **Agent name:** `Bolona-Sunona`. The agent has **no persona name** and never introduces itself.
-- **Welcome message** (plays on every call, phone and web):
-  `नमस्ते! उम्मीद है आप ठीक हैं। मैं आपकी मदद के लिए हूँ — बताइए, मैं आपकी क्या मदद कर सकती हूँ?`
+- **Welcome message** (plays on every call, phone and web; personalised for returning callers):
+  `नमस्ते{greet_name}! उम्मीद है आप ठीक हैं। {followup}मैं आपकी मदद के लिए हूँ — बताइए, मैं आपकी क्या मदद कर सकती हूँ?`
+  The app fills `greet_name` (" Sunita जी") and `followup` ("पिछली बार आपने जो तकलीफ़ बताई थी, उम्मीद है अब आप बेहतर हैं। ", "I hope the problem you told me about last time is better now.") for returning callers. Unset single-brace variables render empty, so new callers and dashboard calls hear the plain greeting.
   ("Namaste! I hope you're doing well. I'm here to help you. Tell me, how can I help?") If asked its name, the agent says "Main aapki madad ke liye hoon" ("I'm here to help you") and never calls itself a government helpline or a bot.
 - **Prompt:** paste [`docs/agent-prompt.txt`](agent-prompt.txt). It uses the `{{caller_phone}}`, `{{name}}`, `{{is_returning}}`, `{{stage_info}}` and `{{history}}` variables the app sends.
 

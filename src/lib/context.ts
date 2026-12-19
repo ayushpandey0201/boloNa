@@ -47,11 +47,16 @@ export function buildHistory(calls: CallLog[]): string {
 /** PRD 8.4 — variables injected into the Bolna prompt/welcome message. */
 export function buildUserData(mother: Mother, calls: CallLog[]) {
   const returning = calls.some((c) => c.status === "completed");
+  const name = mother.name?.trim();
   return {
     caller_phone: mother.phone,
-    name: mother.name?.trim() || "behen",
+    name: name || "behen",
     is_returning: returning ? "yes" : "no",
     stage_info: computeStage(mother).label,
     history: buildHistory(calls),
+    // Used inside the agent's welcome message: "नमस्ते{greet_name}! उम्मीद है आप ठीक हैं। {followup}मैं आपकी मदद के लिए हूँ…"
+    // Unresolved single-brace variables render empty, so calls without user_data get the plain greeting.
+    greet_name: returning && name ? ` ${name} जी` : "",
+    followup: returning ? "पिछली बार आपने जो तकलीफ़ बताई थी, उम्मीद है अब आप बेहतर हैं। " : "",
   };
 }
