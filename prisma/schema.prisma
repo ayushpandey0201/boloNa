@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Mother {
+  id           String    @id @default(cuid())
+  phone        String    @unique // E.164, e.g. +919876543210
+  name         String?
+  lmpDate      DateTime? // last menstrual period
+  dueDate      DateTime?
+  deliveryDate DateTime?
+  language     String    @default("hi")
+  latestRisk   String? // emergency | urgent | routine
+  notes        String? // JSON array of mid-call diary notes (P1 tool)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  calls        CallLog[]
+}
+
+model CallLog {
+  id          String   @id @default(cuid())
+  motherId    String
+  mother      Mother   @relation(fields: [motherId], references: [id])
+  executionId String?  @unique // Bolna execution id (= web-call session run_id)
+  status      String   @default("pending") // pending | completed | failed
+  startedAt   DateTime @default(now())
+  durationSec Int?
+  summary     String?
+  transcript  String?
+  riskLevel   String?
+  symptoms    String?
+  stage       String?
+  adviceGiven String?
+  rawPayload  String? // full Bolna payload (JSON string) for debugging
+}
