@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 const DAY = 24 * 3600 * 1000;
 
-/** P1 custom function: Sakhi calls this mid-call when she learns the caller's name / months / due date / birth. */
+/** P1 custom function: the agent calls this mid-call when it learns the caller's name / months / due date / birth. */
 export async function POST(req: NextRequest) {
   const secret = process.env.BOLNA_WEBHOOK_SECRET;
   if (secret && req.headers.get("x-webhook-secret") !== secret) return NextResponse.json({ ok: false }, { status: 401 });

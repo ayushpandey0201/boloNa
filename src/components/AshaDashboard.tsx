@@ -37,7 +37,7 @@ export default function AshaDashboard() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-rose-800">ASHA dashboard</h1>
-          <p className="text-sm text-stone-600">Mothers who called Sakhi, most at-risk first.</p>
+          <p className="text-sm text-stone-600">Mothers who called the helpline, most at-risk first.</p>
         </div>
         <button onClick={() => load(true)} disabled={busy} className="rounded-full bg-rose-600 px-4 py-1.5 text-sm font-semibold text-white disabled:opacity-60">
           {busy ? "Refreshing…" : "↻ Refresh"}

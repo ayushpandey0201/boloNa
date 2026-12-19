@@ -1,3 +1,5 @@
+> **Update (19 Dec 2026):** the product is now named **Bolona-Sunona**. The agent has **no persona name** (no "Sakhi") and doesn't introduce itself: on inbound and web calls the caller speaks first ("Suno na…", "listen…"), and an outbound call would open with "Bolo na…" ("tell me…"). The rest of this PRD is the original spec.
+
 # PRD: Bolo Na Maa 🤰📞
 
 **Pregnancy and newborn-care voice helpline for rural Indian mothers, built on Bolna AI**

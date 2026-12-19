@@ -9,7 +9,7 @@ type Profile = { name: string | null; stage: { label: string }; calls: { started
 const ERRORS: Record<string, string> = {
   at_capacity: "Lines are busy, please try again in a minute.",
   microphone_denied: "Microphone permission was denied. Allow the mic in your browser and try again.",
-  autoplay_blocked: "Your browser blocked audio. Tap Call Sakhi again.",
+  autoplay_blocked: "Your browser blocked audio. Tap Call again.",
   already_active: "A call is already in progress.",
   mint_failed: "Could not start the call (session error). Check the server's Bolna API key / agent id.",
   connect_failed: "Could not connect the call. Check your network and try again.",
@@ -134,7 +134,7 @@ export default function CallScreen() {
       <div className="rounded-[2.5rem] border-4 border-stone-700 bg-stone-800 p-4 shadow-2xl">
         <div className="rounded-2xl bg-lime-100 p-4 font-mono text-stone-800 shadow-inner">
           <div className="flex items-center justify-between text-xs">
-            <span>📶 Bolo Na Maa</span>
+            <span>📶 Bolona-Sunona</span>
             <span>{inCall ? (state === "active" ? `${mm}:${ss}` : "Connecting…") : "🔋"}</span>
           </div>
           <input
@@ -147,8 +147,8 @@ export default function CallScreen() {
             className="mt-3 w-full bg-transparent text-center text-2xl tracking-widest outline-none placeholder:text-base placeholder:tracking-normal placeholder:text-stone-500"
           />
           <div className="mt-2 min-h-10 text-center text-xs">
-            {inCall && state !== "active" && <span>Calling Sakhi…</span>}
-            {state === "active" && <span>📞 In call with Sakhi</span>}
+            {inCall && state !== "active" && <span>Connecting…</span>}
+            {state === "active" && <span>📞 Connected · start with “Suno na…”</span>}
             {!inCall && returning && profile && (
               <span className="rounded bg-rose-200 px-2 py-1 text-rose-900">
                 Welcome back {profile.name || "behen"} · {profile.stage.label !== "unknown" ? profile.stage.label.replace("Pregnant, about ", "") : "stage unknown"} · last call{" "}
@@ -205,7 +205,7 @@ export default function CallScreen() {
               onClick={startCall}
               disabled={!validPhone}
               className="flex h-20 w-20 items-center justify-center rounded-full bg-green-600 text-3xl text-white shadow-lg transition hover:bg-green-500 disabled:bg-stone-500"
-              aria-label="Call Sakhi"
+              aria-label="Call"
             >
               📞
             </button>
@@ -221,7 +221,8 @@ export default function CallScreen() {
             </button>
           )}
         </div>
-        <p className="mt-2 text-center text-sm font-semibold text-white">{inCall ? "End call" : "Call Sakhi"}</p>
+        <p className="mt-2 text-center text-sm font-semibold text-white">{inCall ? "End call" : "Call"}</p>
+        <p className="mt-1 text-center text-xs text-stone-300">The helpline listens first. Once connected, start with “Suno na…”</p>
       </div>
 
       {error && <div className="mt-4 rounded-xl border border-red-300 bg-red-50 p-3 text-sm text-red-800">{error}</div>}
@@ -233,7 +234,7 @@ export default function CallScreen() {
             {lines.length === 0 && <p className="text-stone-500">Listening…</p>}
             {lines.map((l) => (
               <p key={l.id} className={l.role === "assistant" ? "text-rose-900" : "text-stone-700"}>
-                <b>{l.role === "assistant" ? "Sakhi" : "You"}:</b> {l.text}
+                <b>{l.role === "assistant" ? "Helpline" : "You"}:</b> {l.text}
               </p>
             ))}
           </div>
@@ -245,7 +246,7 @@ export default function CallScreen() {
           <Link href={`/diary/${lastPhone}`} className="inline-block rounded-full bg-rose-600 px-5 py-2 font-semibold text-white shadow hover:bg-rose-500">
             📖 View diary
           </Link>
-          <p className="mt-2 text-xs text-stone-500">Sakhi&apos;s summary and risk level appear in the diary a few seconds after the call.</p>
+          <p className="mt-2 text-xs text-stone-500">The call summary and risk level appear in the diary a few seconds after the call.</p>
         </div>
       )}
 

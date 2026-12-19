@@ -4,7 +4,7 @@ import { normalizePhone } from "@/lib/phone";
 
 export const dynamic = "force-dynamic";
 
-/** P1 custom function: Sakhi saves a symptom note mid-call. */
+/** P1 custom function: the agent saves a symptom note mid-call. */
 export async function POST(req: NextRequest) {
   const secret = process.env.BOLNA_WEBHOOK_SECRET;
   if (secret && req.headers.get("x-webhook-secret") !== secret) return NextResponse.json({ ok: false }, { status: 401 });

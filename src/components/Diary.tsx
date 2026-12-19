@@ -56,7 +56,7 @@ export default function Diary({ phone }: { phone: string }) {
       <div className="pt-10 text-center">
         <p>No diary yet for {phone}.</p>
         <Link href="/" className="text-rose-700 underline">
-          Call Sakhi to start one
+          Call the helpline to start one
         </Link>
       </div>
     );
@@ -94,7 +94,7 @@ export default function Diary({ phone }: { phone: string }) {
                   {c.durationSec ? ` · ${Math.floor(c.durationSec / 60)}m ${c.durationSec % 60}s` : ""}
                 </span>
                 {c.status === "pending" ? (
-                  <span className="text-xs text-stone-500">⏳ waiting for Sakhi&apos;s summary…</span>
+                  <span className="text-xs text-stone-500">⏳ waiting for the call summary…</span>
                 ) : (
                   <RiskBadge risk={c.riskLevel} />
                 )}
@@ -133,7 +133,7 @@ export default function Diary({ phone }: { phone: string }) {
 
       <p className="mt-6 text-center">
         <Link href="/" className="text-rose-700 underline">
-          ← Call Sakhi again
+          ← Call again
         </Link>
       </p>
     </div>

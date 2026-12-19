@@ -1,6 +1,6 @@
 # Knowledge-base sources and citations
 
-Sakhi answers **only** from the knowledge base. The knowledge base has two layers:
+The Bolona-Sunona agent answers **only** from the knowledge base. The knowledge base has two layers:
 
 1. **Curated Q&A docs** (`kb_*.md` → `pdf/kb_*.pdf`): short, voice-friendly answers written by the team from the official sources below. Each file ends with its own reference list.
 2. **Official source documents** (government and WHO), added to the same Bolna knowledge base as the source of truth.
@@ -52,7 +52,7 @@ Knowledge Base → Add Knowledge Base → **Multilingual** → then:
 Tips:
 - Keep the **curated Q&A PDFs** connected as well. Short Q&A text retrieves much better over voice than 100-page manuals, and the official documents back them up.
 - WHO guidelines **R9–R11** are 150–250 pages each. Cite them, but don't upload them for the hackathon, because they would add noise to retrieval.
-- Amounts in schemes (JSY, PMMVY) change. Sakhi should say "ASHA didi se poori jaankari lijiye" ("Ask your ASHA didi for the full details") rather than promise exact rupees.
+- Amounts in schemes (JSY, PMMVY) change. The agent should say "ASHA didi se poori jaankari lijiye" ("Ask your ASHA didi for the full details") rather than promise exact rupees.
 
 ## Corrections made while citing
 

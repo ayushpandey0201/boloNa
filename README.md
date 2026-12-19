@@ -1,10 +1,10 @@
-# Bolo Na Maa 🤰📞
+# Bolona-Sunona 🤰📞
 
 **A pregnancy and newborn-care voice helpline for rural Indian mothers, built on [Bolna AI](https://bolna.ai).**
 
 Built at the *Voice AI Mixer by WeMakeDevs × Bolna AI*, Bengaluru, 19 Dec 2026.
 
-> A mother calls and talks to **Sakhi**, a warm AI health companion who speaks Hindi, Hinglish and English. Sakhi answers everyday doubts from a curated medical knowledge base, gently corrects harmful myths (honey or ghutti for newborns, throwing away colostrum), spots danger signs and urges her to go to hospital or call 108/102, and **remembers her** across calls, keeping a voice pregnancy diary.
+> A mother calls the helpline and just starts talking: *"Suno na…"* ("listen…"). There's no bot name and no robotic introduction, only a warm voice that listens and replies in Hindi, Hinglish or English. It answers everyday doubts from a curated medical knowledge base, gently corrects harmful myths (honey or ghutti for newborns, throwing away colostrum), spots danger signs and urges her to go to hospital or call 108/102, and **remembers her** across calls, keeping a voice pregnancy diary.
 
 ## The problem
 
@@ -36,7 +36,7 @@ Keypad UI ── POST /api/session ─▶ upsert Mother by phone (SQLite)
                                   POST /web-call/session ───────────────────▶ mint session (run_id)
 @bolna/web-call ◀── session ───── store CallLog(executionId = run_id)
      │
-     └──────────────── live WebRTC voice call ───────────────────────────────▶ Agent "Sakhi"
+     └──────────────── live WebRTC voice call ───────────────────────────────▶ Agent "Bolona-Sunona"
                                                                               STT → LLM + KB (RAG) → TTS
                                                                               Call Summary + Extractions
 Diary / ASHA ── POST /api/sync ─▶ GET /executions/{run_id} ◀──────────────────┘
@@ -61,7 +61,7 @@ Use **Chrome** for the call; the browser must be allowed to use the microphone.
 
 ### Pages
 
-- `/`: the call screen (enter a phone number → 📞 Call Sakhi)
+- `/`: the call screen (enter a phone number → 📞 Call → say "Suno na…")
 - `/diary/<phone>`: the pregnancy diary timeline for a caller
 - `/asha`: the ASHA worker dashboard
 
@@ -74,7 +74,7 @@ Use **Chrome** for the call; the browser must be allowed to use the microphone.
 | `POST /api/webhook/bolna` | Bolna post-call webhook (needs a public URL) |
 | `GET /api/mothers`, `GET /api/mothers/:phone` | Dashboard list, and one profile plus its timeline |
 | `PATCH /api/calls/:id` | Save the live transcript when the call ends |
-| `POST /api/tools/update_profile`, `/api/tools/save_diary_entry` | P1 custom function tools Sakhi calls mid-call |
+| `POST /api/tools/update_profile`, `/api/tools/save_diary_entry` | P1 custom function tools the agent calls mid-call |
 
 ## Repo layout
 
@@ -90,10 +90,10 @@ docs/kb/            knowledge-base sources (Markdown) and PDFs for upload
 
 ## Medical sources (source of truth)
 
-Sakhi answers **only from the Bolna knowledge base**. No web-search tool is attached, and the prompt forbids outside medical facts. The knowledge base holds curated Q&A docs plus the official documents they're based on: Government of India MoHFW/NHM (MCP Card, PMSMA, SBA/ANC guidelines, the NHSRC Maternal and Newborn Health guidelines, JSSK, JSY), MoWCD (PMMVY), Tele-MANAS, and WHO (antenatal 2016, postnatal 2022, essential-practice guide, infant-feeding fact sheet). The full citation list, with links checked on 19 Dec 2026, is in **[`docs/kb/SOURCES.md`](docs/kb/SOURCES.md)**.
+The agent answers **only from the Bolna knowledge base**. No web-search tool is attached, and the prompt forbids outside medical facts. The knowledge base holds curated Q&A docs plus the official documents they're based on: Government of India MoHFW/NHM (MCP Card, PMSMA, SBA/ANC guidelines, the NHSRC Maternal and Newborn Health guidelines, JSSK, JSY), MoWCD (PMMVY), Tele-MANAS, and WHO (antenatal 2016, postnatal 2022, essential-practice guide, infant-feeding fact sheet). The full citation list, with links checked on 19 Dec 2026, is in **[`docs/kb/SOURCES.md`](docs/kb/SOURCES.md)**.
 
 ## Safety
 
-Sakhi gives general health information only. It never diagnoses or prescribes, and it always sends danger signs to a hospital or to 108/102. Knowledge-base content is based on public MoHFW/NHM, WHO and UNICEF guidance and should be reviewed by a clinician before any real-world use.
+The agent gives general health information only. It never diagnoses or prescribes, and it always sends danger signs to a hospital or to 108/102. Knowledge-base content is based on public MoHFW/NHM, WHO and UNICEF guidance and should be reviewed by a clinician before any real-world use.
 
-*Bolo Na Maa is not a substitute for a doctor. In an emergency call 108 / 102.*
+*Bolona-Sunona is not a substitute for a doctor. In an emergency call 108 / 102.*

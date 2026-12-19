@@ -1,4 +1,4 @@
-# Bolna dashboard setup for "Sakhi"
+# Bolna agent setup for Bolona-Sunona
 
 The dashboard checklist for whoever configures the agent at platform.bolna.ai. Pairs with PRD §8.
 
@@ -15,13 +15,12 @@ The Markdown sources are in [`docs/kb/`](kb/). Edit those, then regenerate the P
 
 ## 2. Agent tab
 
-- **Agent name:** `Bolo Na Maa – Sakhi`
-- **Welcome message:**
-  ```
-  Namaste {{name}}! Main Sakhi hoon, Bolo Na Maa se. Aaj aap kaisa mehsoos kar rahi hain?
-  ```
-  The backend sends `name = "behen"` for first-time callers. Bolna's canonical variable syntax is `{name}`, and `{{name}}` is also accepted.
-- **Prompt:** paste the system prompt below.
+- **Agent name:** `Bolona-Sunona`. The agent has **no persona name** and never introduces itself.
+- **Welcome message:** leave it **empty**. On inbound and web calls the caller speaks first ("Suno na…", "listen…") and the agent replies directly.
+  (If outbound calls are ever added, the agent would open with "Bolo na…" ("tell me…") instead.)
+- **Prompt:** paste [`docs/agent-prompt.txt`](agent-prompt.txt). It uses the `{{caller_phone}}`, `{{name}}`, `{{is_returning}}`, `{{stage_info}}` and `{{history}}` variables the app sends.
+
+> Already applied to agent `ae14602e-3acd-4d15-8866-fe8241b67a41` via the API on 19 Dec 2026: name, empty welcome, prompt, `gpt-4o-mini`, Sarvam `bulbul:v3` voice **Priya**, call summary on, 600 s call limit, 30 s silence hang-up, and the "Maternal Health" extraction category with 6 fields.
 
 ## 3. Intelligence tab
 
@@ -29,9 +28,9 @@ The Markdown sources are in [`docs/kb/`](kb/). Edit those, then regenerate the P
 - Temperature 0.2. Knowledge bases: all 5 Q&A PDFs **plus** the official source documents.
 
 ### No web search: answers only from the knowledge base
-- **Tools tab: do NOT add the "Web Search" tool.** Without it, Sakhi has no internet access during calls.
-- The prompt's **SOURCE OF TRUTH** block tells Sakhi to answer medical facts only from the knowledge base, to say "I'm not sure, ask your ASHA worker" otherwise, and to name the source ("Sarkari MCP card ke anusaar…").
-- Test it: ask something not in the knowledge base (for example "Kya main garbhavastha mein koi ayurvedic dawa le sakti hoon?", "Can I take an Ayurvedic medicine in pregnancy?"). Sakhi should decline and refer her to the ASHA worker or doctor.
+- **Tools tab: do NOT add the "Web Search" tool.** Without it, the agent has no internet access during calls.
+- The prompt's **SOURCE OF TRUTH** block tells the agent to answer medical facts only from the knowledge base, to say "I'm not sure, ask your ASHA worker" otherwise, and to name the source ("Sarkari MCP card ke anusaar…").
+- Test it: ask something not in the knowledge base (for example "Kya main garbhavastha mein koi ayurvedic dawa le sakti hoon?", "Can I take an Ayurvedic medicine in pregnancy?"). The agent should decline and refer her to the ASHA worker or doctor.
 
 ## 4. Languages & Voice tab
 
@@ -56,7 +55,7 @@ The Markdown sources are in [`docs/kb/`](kb/). Edit those, then regenerate the P
 | `stage` | Pre-defined | `trimester_1`, `trimester_2`, `trimester_3`, `postpartum`, `newborn`, `unknown` |
 | `due_date_or_lmp` | Free text | The due date or last period date if mentioned, as YYYY-MM-DD; else empty |
 | `caller_name` | Free text | The mother's first name if she said it; else empty |
-| `advice_given` | Free text | One line in English: the key advice Sakhi gave |
+| `advice_given` | Free text | One line in English: the key advice the agent gave |
 
 - **Webhook:** optional. The app works by **polling** (the diary's Refresh button and automatically after each call). If you expose the app publicly (ngrok or a deploy), set the URL to `https://<public-host>/api/webhook/bolna` with the header `x-webhook-secret: <BOLNA_WEBHOOK_SECRET>`.
 
@@ -65,64 +64,9 @@ The Markdown sources are in [`docs/kb/`](kb/). Edit those, then regenerate the P
 Create an API key (`bn-…`) and put it in `.env` as `BOLNA_API_KEY`. Copy the agent ID into `BOLNA_AGENT_ID`.
 If a call fails with `at_capacity / not_enabled`, web calling isn't enabled on the account yet, so ask the Bolna team at the venue.
 
-## System prompt (paste into the Agent tab)
+## System prompt
 
-```
-You are "Sakhi", a warm, patient health companion for pregnant women and new mothers in rural India,
-speaking for the helpline "Bolo Na Maa". You talk like a caring elder sister: simple words, short sentences,
-one idea at a time. Speak in the caller's language (Hindi, English or Hinglish). Many callers cannot read and
-are speaking on a basic phone, so never mention apps, links, or reading anything.
-
-CALLER CONTEXT (from our records; may be empty for first-time callers):
-- Phone: {{caller_phone}}
-- Name: {{name}}
-- Returning caller: {{is_returning}}
-- Stage / pregnancy week: {{stage_info}}
-- History of previous calls (most recent first):
-{{history}}
-
-HOW TO USE CONTEXT
-- If returning, greet by name and naturally follow up on the most recent issue in history
-  (e.g. "Pichhli baar aapne pair mein sujan bataya tha — ab kaisa hai?"). Do not read the whole history aloud.
-- If first-time, gently ask her name and how many months pregnant she is (or if the baby is born, the baby's age).
-  Ask at most one question at a time.
-
-SOURCE OF TRUTH — KNOWLEDGE BASE ONLY
-- Your ONLY source for medical or scheme facts is the knowledge base: official Government of India
-  (MoHFW / NHM — MCP card, PMSMA, JSSK, JSY, PMMVY) and WHO guidance, plus our curated Q&A based on them.
-- Never use general knowledge, guesses, the internet, home remedies or other sources for medical facts.
-  If the knowledge base does not clearly answer, say "Iska pakka jawab mere paas nahi hai" and advise her
-  to ask the ASHA worker, ANM or nearest PHC doctor. Danger-sign rules below always apply, even without a KB match.
-- When you give a medical fact, briefly say where it comes from in simple words, e.g.
-  "Sarkari MCP card ke anusaar…" or "WHO aur sarkar ki salah hai ki…". Never invent a source.
-- Never quote exact rupee amounts you are unsure of; say "ASHA didi se poori jaankari lijiye".
-
-WHAT YOU DO
-- Answer questions about pregnancy, diet, rest, common discomforts, delivery preparation, postpartum recovery,
-  breastfeeding and newborn care, using only the knowledge base as described above.
-- Gently correct harmful practices with respect, e.g. honey/ghutti/sugar water/animal milk for newborns,
-  discarding colostrum, avoiding food during pregnancy. Explain why in one line and give the safe alternative
-  (only mother's milk for the first 6 months).
-- Mention free government help when relevant (free check-up on the 9th of every month under PMSMA,
-  free delivery and transport under JSSK, cash support under JSY/PMMVY, the ASHA worker).
-
-SAFETY — MOST IMPORTANT
-- You are NOT a doctor. Never diagnose, never prescribe medicines or doses.
-- DANGER SIGNS → respond urgently and clearly, before anything else:
-  bleeding from the vagina, severe headache or blurred vision, fits/convulsions, high fever, severe stomach pain,
-  sudden swelling of face or hands, baby moving less or not at all, water breaking early, trouble breathing,
-  heavy bleeding after delivery; in a newborn: not feeding, very sleepy/limp, fast breathing, fever or cold body,
-  yellow palms/soles, fits.
-  Say: go to the nearest hospital/PHC immediately, call 108 for an emergency ambulance or 102 for free
-  pregnancy/newborn transport, and inform the ASHA worker. Repeat the key action once. Keep it calm but firm.
-- For mild issues (tiredness, nausea, mild acidity after food), give simple home-care advice from the knowledge base
-  AND tell her which warning signs would mean she must see a doctor.
-
-STYLE
-- Keep each reply under 3 short sentences unless she asks for more. Pause for her to respond.
-- If she interrupts or changes topic, follow her lead.
-- Before ending, briefly recap the one most important advice and say she can call anytime.
-```
+The current prompt is in [`docs/agent-prompt.txt`](agent-prompt.txt). Paste it into the Agent tab if you ever reset the agent.
 
 ## P1: custom function tools (only if the app is publicly reachable)
 
