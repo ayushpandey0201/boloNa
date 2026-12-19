@@ -1,10 +1,13 @@
 // Seeds a demo patient so caller memory shows on the very first demo call.
-// Usage: npm run seed:demo   (safe to rerun: it replaces the demo patient's data)
+// Usage: npm run seed:demo                 (Sunita on 9876543210)
+//        npm run seed:demo -- 9113058667   (Sunita on another number, e.g. a phone verified in Bolna)
+// Safe to rerun: it replaces that number's data.
 const { PrismaClient } = require("@prisma/client");
 
 const db = new PrismaClient();
 const DAY = 24 * 60 * 60 * 1000;
-const PHONE = "+919876543210"; // demo number: type 9876543210 on the call screen
+const { normalizePhone } = { normalizePhone: (x) => { const d = String(x || "").replace(/\D/g, ""); return d.length === 10 ? `+91${d}` : d.length === 12 && d.startsWith("91") ? `+${d}` : null; } };
+const PHONE = normalizePhone(process.argv[2]) || "+919876543210"; // type the 10-digit number on the call screen
 
 async function main() {
   const now = Date.now();

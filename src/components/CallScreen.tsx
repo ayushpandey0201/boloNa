@@ -33,6 +33,29 @@ export default function CallScreen() {
   const [seconds, setSeconds] = useState(0);
   const [level, setLevel] = useState(0);
   const [lastPhone, setLastPhone] = useState<string | null>(null);
+  const [scheduleAt, setScheduleAt] = useState("");
+  const [reqBusy, setReqBusy] = useState(false);
+  const [reqMsg, setReqMsg] = useState<{ ok: boolean; text: string } | null>(null);
+
+  async function requestCall(schedule: boolean) {
+    setReqMsg(null);
+    if (schedule && !scheduleAt) return setReqMsg({ ok: false, text: "Pick a date and time first." });
+    setReqBusy(true);
+    try {
+      const r = await fetch("/api/request-call", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone: digits, scheduledAt: schedule ? new Date(scheduleAt).toISOString() : undefined }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) return setReqMsg({ ok: false, text: j.error || `Error ${r.status}` });
+      const when = new Date(j.at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" });
+      setReqMsg({ ok: true, text: schedule ? `📅 Call scheduled for ${when}. Your phone will ring then.` : "📲 Calling your phone now. Pick up!" });
+      lookup();
+    } finally {
+      setReqBusy(false);
+    }
+  }
 
   const callRef = useRef<BolnaWebCallT | null>(null);
   const callLogId = useRef<string | null>(null);
@@ -223,6 +246,40 @@ export default function CallScreen() {
         </div>
         <p className="mt-2 text-center text-sm font-semibold text-white">{inCall ? "End call" : "Call"}</p>
         <p className="mt-1 text-center text-xs text-stone-300">Once connected, the helpline greets you warmly. Then just talk.</p>
+      </div>
+
+      {/* Phone call options: the agent calls the mother's phone, now or later */}
+      <div className="mt-5 rounded-2xl bg-white/80 p-4 shadow">
+        <h3 className="text-sm font-semibold text-rose-800">Prefer a phone call?</h3>
+        <p className="mt-1 text-xs text-stone-600">The helpline will call the number above on your phone (9 AM – 9 PM).</p>
+        <button
+          type="button"
+          onClick={() => requestCall(false)}
+          disabled={!validPhone || reqBusy || inCall}
+          className="mt-3 w-full rounded-xl bg-rose-600 py-2.5 font-semibold text-white shadow hover:bg-rose-500 disabled:bg-stone-400"
+        >
+          📲 Request a call now
+        </button>
+        <div className="mt-3 flex gap-2">
+          <input
+            type="datetime-local"
+            value={scheduleAt}
+            onChange={(e) => setScheduleAt(e.target.value)}
+            aria-label="Schedule date and time"
+            className="min-w-0 flex-1 rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm"
+          />
+          <button
+            type="button"
+            onClick={() => requestCall(true)}
+            disabled={!validPhone || reqBusy || inCall}
+            className="rounded-xl bg-stone-700 px-4 py-2 text-sm font-semibold text-white hover:bg-stone-600 disabled:bg-stone-400"
+          >
+            📅 Schedule
+          </button>
+        </div>
+        {reqMsg && (
+          <p className={`mt-3 rounded-lg p-2 text-sm ${reqMsg.ok ? "bg-green-50 text-green-800" : "bg-red-50 text-red-800"}`}>{reqMsg.text}</p>
+        )}
       </div>
 
       {error && <div className="mt-4 rounded-xl border border-red-300 bg-red-50 p-3 text-sm text-red-800">{error}</div>}

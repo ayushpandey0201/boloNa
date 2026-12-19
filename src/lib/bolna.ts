@@ -42,6 +42,23 @@ export async function mintWebCallSession(userData: Record<string, unknown>, lang
   return last!;
 }
 
+/**
+ * Ask the agent to phone the caller (now, or at `scheduledAt` ISO time with offset).
+ * Trial Bolna accounts can only call numbers verified with an SMS code in the dashboard.
+ */
+export async function placeOutboundCall(phone: string, userData: Record<string, unknown>, scheduledAt?: string) {
+  const body: Record<string, unknown> = { agent_id: agentId(), recipient_phone_number: phone, user_data: userData };
+  if (scheduledAt) body.scheduled_at = scheduledAt;
+  const r = await fetch(`${API}/call`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key()}`, "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    cache: "no-store",
+  });
+  const json = (await r.json().catch(() => ({}))) as { execution_id?: string; status?: string; message?: string };
+  return { status: r.status, json };
+}
+
 export async function getExecution(id: string) {
   const r = await fetch(`${API}/executions/${encodeURIComponent(id)}`, {
     headers: { Authorization: `Bearer ${key()}` },
