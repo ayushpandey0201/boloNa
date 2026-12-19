@@ -4,7 +4,7 @@
 
 Built at the *Voice AI Mixer by WeMakeDevs × Bolna AI*, Bengaluru, 19 Dec 2026.
 
-> A mother calls the helpline and just starts talking: *"Suno na…"* ("listen…"). There's no bot name and no robotic introduction, only a warm voice that listens and replies in Hindi, Hinglish or English. It answers everyday doubts from a curated medical knowledge base, gently corrects harmful myths (honey or ghutti for newborns, throwing away colostrum), spots danger signs and urges her to go to hospital or call 108/102, and **remembers her** across calls, keeping a voice pregnancy diary.
+> A mother calls the helpline and is greeted warmly: *"Namaste! Umeed hai aap theek hain. Main aapki madad ke liye hoon…"* ("Namaste! I hope you're doing well. I'm here to help you…"). There's no bot name and no robotic introduction, only a warm voice that listens and replies in Hindi, Hinglish or English. It answers everyday doubts from a curated medical knowledge base, gently corrects harmful myths (honey or ghutti for newborns, throwing away colostrum), spots danger signs and urges her to go to hospital or call 108/102, and **remembers her** across calls, keeping a voice pregnancy diary.
 
 ## The problem
 
@@ -61,7 +61,7 @@ Use **Chrome** for the call; the browser must be allowed to use the microphone.
 
 ### Pages
 
-- `/`: the call screen (enter a phone number → 📞 Call → say "Suno na…")
+- `/`: the call screen (enter a phone number → 📞 Call → talk)
 - `/diary/<phone>`: the pregnancy diary timeline for a caller
 - `/asha`: the ASHA worker dashboard
 

@@ -16,11 +16,12 @@ The Markdown sources are in [`docs/kb/`](kb/). Edit those, then regenerate the P
 ## 2. Agent tab
 
 - **Agent name:** `Bolona-Sunona`. The agent has **no persona name** and never introduces itself.
-- **Welcome message:** leave it **empty**. On inbound and web calls the caller speaks first ("Suno na…", "listen…") and the agent replies directly.
-  (If outbound calls are ever added, the agent would open with "Bolo na…" ("tell me…") instead.)
+- **Welcome message** (plays on every call, phone and web):
+  `नमस्ते! उम्मीद है आप ठीक हैं। मैं आपकी मदद के लिए हूँ — बताइए, मैं आपकी क्या मदद कर सकती हूँ?`
+  ("Namaste! I hope you're doing well. I'm here to help you. Tell me, how can I help?") If asked its name, the agent says "Main aapki madad ke liye hoon" ("I'm here to help you") and never calls itself a government helpline or a bot.
 - **Prompt:** paste [`docs/agent-prompt.txt`](agent-prompt.txt). It uses the `{{caller_phone}}`, `{{name}}`, `{{is_returning}}`, `{{stage_info}}` and `{{history}}` variables the app sends.
 
-> Already applied to agent `ae14602e-3acd-4d15-8866-fe8241b67a41` via the API on 19 Dec 2026: name, empty welcome, prompt, `gpt-4o-mini`, Sarvam `bulbul:v3` voice **Priya**, call summary on, 600 s call limit, 30 s silence hang-up, and the "Maternal Health" extraction category with 6 fields.
+> Already applied to agent `ae14602e-3acd-4d15-8866-fe8241b67a41` via the API on 19 Dec 2026: name, warm welcome line, prompt, `gpt-4o-mini`, Sarvam `bulbul:v3` voice **Priya**, call summary on, 600 s call limit, 30 s silence hang-up, and the "Maternal Health" extraction category with 6 fields.
 
 ## 3. Intelligence tab
 

@@ -148,7 +148,7 @@ export default function CallScreen() {
           />
           <div className="mt-2 min-h-10 text-center text-xs">
             {inCall && state !== "active" && <span>Connecting…</span>}
-            {state === "active" && <span>📞 Connected · start with “Suno na…”</span>}
+            {state === "active" && <span>📞 Connected · just talk</span>}
             {!inCall && returning && profile && (
               <span className="rounded bg-rose-200 px-2 py-1 text-rose-900">
                 Welcome back {profile.name || "behen"} · {profile.stage.label !== "unknown" ? profile.stage.label.replace("Pregnant, about ", "") : "stage unknown"} · last call{" "}
@@ -222,7 +222,7 @@ export default function CallScreen() {
           )}
         </div>
         <p className="mt-2 text-center text-sm font-semibold text-white">{inCall ? "End call" : "Call"}</p>
-        <p className="mt-1 text-center text-xs text-stone-300">The helpline listens first. Once connected, start with “Suno na…”</p>
+        <p className="mt-1 text-center text-xs text-stone-300">Once connected, the helpline greets you warmly. Then just talk.</p>
       </div>
 
       {error && <div className="mt-4 rounded-xl border border-red-300 bg-red-50 p-3 text-sm text-red-800">{error}</div>}

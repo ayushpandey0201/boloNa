@@ -1,4 +1,4 @@
-> **Update (19 Dec 2026):** the product is now named **Bolona-Sunona**. The agent has **no persona name** (no "Sakhi") and doesn't introduce itself: on inbound and web calls the caller speaks first ("Suno na…", "listen…"), and an outbound call would open with "Bolo na…" ("tell me…"). The rest of this PRD is the original spec.
+> **Update (19 Dec 2026):** the product is now named **Bolona-Sunona**. The agent has **no persona name** (no "Sakhi") and doesn't introduce itself by name. Every call opens with a warm line, "Namaste! Umeed hai aap theek hain. Main aapki madad ke liye hoon — bataiye, main aapki kya madad kar sakti hoon?", and if asked who it is, it says "Main aapki madad ke liye hoon". The rest of this PRD is the original spec.
 
 # PRD: Bolo Na Maa 🤰📞
 
