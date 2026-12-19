@@ -85,6 +85,7 @@ src/lib/            bolna.ts (API client + post-call handler), context.ts (stage
 prisma/             SQLite schema
 docs/PRD.md         product requirements
 docs/bolna-setup.md dashboard checklist + system prompt + extractions
+docs/demo-script.md under-2-minute demo video script
 docs/kb/            knowledge-base sources (Markdown) and PDFs for upload
 ```
 
