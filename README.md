@@ -138,6 +138,7 @@ Set up the Bolna agent (prompt, voice, knowledge base, extractions) with **[`doc
 | `docs/agent-prompt.txt` | The agent's full system prompt |
 | `docs/bolna-setup.md` | Step-by-step Bolna dashboard setup |
 | `docs/kb/` | Knowledge-base Q&A docs, official PDFs and [`SOURCES.md`](docs/kb/SOURCES.md) (citations) |
+| `docs/call-script.md` | What to say on a test call, and where to click (web call, request, schedule) |
 | `docs/demo-script.md` | Under-2-minute demo video script |
 | `docs/PRD.md` | Original product requirements |
 
