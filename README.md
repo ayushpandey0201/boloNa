@@ -53,6 +53,7 @@ npm install
 cp .env.example .env        # fill BOLNA_API_KEY and BOLNA_AGENT_ID
 npx prisma db push          # creates prisma/dev.db (SQLite)
 npm run dev                 # http://localhost:3000
+npm run seed:demo           # optional: demo patient Sunita (9876543210) with call history
 ```
 
 Then configure the agent in the Bolna dashboard by following **[`docs/bolna-setup.md`](docs/bolna-setup.md)**. It covers the knowledge-base upload, prompt, voice, extractions and API key.
