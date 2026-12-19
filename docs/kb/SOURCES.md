@@ -42,10 +42,10 @@ Knowledge Base → Add Knowledge Base → **Multilingual** → then:
 
 | Add as | Document | Why |
 |---|---|---|
-| Upload PDF (download it first from the link above) | **R1** MCP Card | The official card every pregnant woman gets: ANC, danger signs, newborn care, immunisation |
-| Upload PDF | **R3** SBA / ANC guidelines | Official ANC schedule, danger signs, referral |
-| Upload PDF | **R4** Operational Guidelines for MNH | Official maternal and newborn care package |
-| Upload PDF | **R2** PMSMA guidelines | The 9th-of-the-month free check-up |
+| Upload PDF from [`official/`](official/) | **R1** MCP Card | The official card every pregnant woman gets: ANC, danger signs, newborn care, immunisation |
+| Upload PDF from [`official/`](official/) | **R3** SBA / ANC guidelines | Official ANC schedule, danger signs, referral |
+| Upload PDF from [`official/`](official/) | **R4** Operational Guidelines for MNH | Official maternal and newborn care package |
+| Upload PDF from [`official/`](official/) | **R2** PMSMA guidelines | The 9th-of-the-month free check-up |
 | Add URL | **R12** WHO infant feeding fact sheet | Breastfeeding, complementary feeding |
 | Add URL | **R6** NHM JSY page, **R5** NHM JSSK page | Scheme entitlements |
 
