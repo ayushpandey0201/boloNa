@@ -1,6 +1,6 @@
 # Danger signs in pregnancy, after delivery and in the newborn (Khatre ke lakshan)
 
-Source basis: MoHFW Mother and Child Protection (MCP) card, NHM maternal health guidelines, WHO antenatal and postnatal care recommendations. General information, not a diagnosis.
+Sources: R1, R3, R4, R10, R11 (full references at the end of this document). General health information from official Government of India (MoHFW/NHM) and WHO guidance; not a diagnosis.
 
 ## What to do for ANY danger sign
 
@@ -62,3 +62,13 @@ For any of these: hospital now, or call 108/102.
 - Redness or pus around the umbilical cord
 
 For any of these: take the baby to hospital now. Call 102 for free newborn transport.
+
+## References (official sources)
+
+- R1. MoHFW/MWCD. Mother and Child Protection (MCP) Card, English. NHM. https://nhm.gov.in/New_Updates_2018/NHM_Components/Immunization/Guildelines_for_immunization/MCP_Card_English_version.pdf
+- R3. MoHFW/NRHM. Guidelines for Skilled Birth Attendance (antenatal care and skilled attendance at birth by ANMs/LHVs/SNs). https://nhm.gov.in/images/pdf/guidelines/nrhm-guidelines/sba_guildelines_final_unfpa.pdf
+- R4. NHSRC (MoHFW). Operational Guidelines for Maternal and Newborn Health. https://nhsrcindia.org/sites/default/files/2021-04/Operational%20Guidelines%20for%20Maternal%20Newborn%20Health.pdf
+- R10. WHO. Recommendations on maternal and newborn care for a positive postnatal experience (2022). https://www.who.int/publications/i/item/9789240045989
+- R11. WHO. Pregnancy, childbirth, postpartum and newborn care: a guide for essential practice, 3rd ed. https://www.who.int/publications/i/item/9789241549356
+
+Links checked on 19 Dec 2026. Full list: docs/kb/SOURCES.md.

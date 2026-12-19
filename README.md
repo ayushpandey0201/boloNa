@@ -88,6 +88,10 @@ docs/bolna-setup.md dashboard checklist + system prompt + extractions
 docs/kb/            knowledge-base sources (Markdown) and PDFs for upload
 ```
 
+## Medical sources (source of truth)
+
+Sakhi answers **only from the Bolna knowledge base**. No web-search tool is attached, and the prompt forbids outside medical facts. The knowledge base holds curated Q&A docs plus the official documents they're based on: Government of India MoHFW/NHM (MCP Card, PMSMA, SBA/ANC guidelines, the NHSRC Maternal and Newborn Health guidelines, JSSK, JSY), MoWCD (PMMVY), Tele-MANAS, and WHO (antenatal 2016, postnatal 2022, essential-practice guide, infant-feeding fact sheet). The full citation list, with links checked on 19 Dec 2026, is in **[`docs/kb/SOURCES.md`](docs/kb/SOURCES.md)**.
+
 ## Safety
 
 Sakhi gives general health information only. It never diagnoses or prescribes, and it always sends danger signs to a hospital or to 108/102. Knowledge-base content is based on public MoHFW/NHM, WHO and UNICEF guidance and should be reviewed by a clinician before any real-world use.

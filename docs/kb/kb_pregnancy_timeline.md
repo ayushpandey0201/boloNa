@@ -1,6 +1,6 @@
 # Pregnancy care, month by month (Garbhavastha mein dekhbhaal)
 
-Source basis: MoHFW MCP card, NHM antenatal care guidelines, WHO ANC recommendations. General information, not a diagnosis. Never give medicine names or doses beyond what the government health worker gives.
+Sources: R1, R2, R3, R9, R14 (full references at the end of this document). General health information from official Government of India (MoHFW/NHM) and WHO guidance; not a diagnosis.
 
 ## Check-ups (ANC)
 
@@ -18,7 +18,7 @@ A: Weight, blood pressure, blood test for haemoglobin (anaemia), urine test, che
 - Avoid alcohol, tobacco, gutkha and smoke, and avoid medicines not given by a doctor.
 
 Q: Can I eat papaya? (Kya papita kha sakti hoon?)
-A: Ripe papaya in normal amounts is generally fine. Avoid raw or semi-ripe (green) papaya, because it contains latex that may cause contractions. When in doubt, eat other fruits.
+A: Ripe papaya in normal amounts is generally considered fine. As a precaution, avoid raw or semi-ripe (green) papaya: its latex caused uterine contractions in animal and lab studies (R14), though there are no human trials. When in doubt, eat other fruits and ask the ANM or doctor.
 
 Q: I feel tired all the time. (Har waqt thakaan)
 A: Tiredness is common in pregnancy. Eat iron-rich food, take the iron tablet given by the ASHA worker, and rest. If tiredness comes with breathlessness, a very pale face or dizziness, it may be anaemia, so get a haemoglobin test at the PHC.
@@ -53,3 +53,13 @@ A: Mild acidity is common. Eat small meals, avoid very spicy or oily food, don't
 - Leg cramps: stretch the calves; get calcium from milk and curd.
 - Frequent urination is normal, but burning while urinating needs a check-up.
 - White discharge is normal, but itching, a bad smell or a colour change needs a check-up.
+
+## References (official sources)
+
+- R1. MoHFW/MWCD. Mother and Child Protection (MCP) Card, English. NHM. https://nhm.gov.in/New_Updates_2018/NHM_Components/Immunization/Guildelines_for_immunization/MCP_Card_English_version.pdf
+- R2. MoHFW. Pradhan Mantri Surakshit Matritva Abhiyan (PMSMA) guidelines. https://nhm.gov.in/images/pdf/programmes/maternal-health/guidelines/Pradhan_Mantri_Surakshit_Matritva_Abhiyan.pdf ; portal https://pmsma.mohfw.gov.in/about-scheme/
+- R3. MoHFW/NRHM. Guidelines for Skilled Birth Attendance (antenatal care and skilled attendance at birth by ANMs/LHVs/SNs). https://nhm.gov.in/images/pdf/guidelines/nrhm-guidelines/sba_guildelines_final_unfpa.pdf
+- R9. WHO. Recommendations on antenatal care for a positive pregnancy experience (2016). https://www.who.int/publications/i/item/9789241549912
+- R14. Adebiyi A. et al. Papaya (Carica papaya) consumption is unsafe in pregnancy: fact or fable? Br J Nutr 2002;88(2):199-203 (rat model). https://www.cambridge.org/core/journals/british-journal-of-nutrition/article/papaya-carica-papaya-consumption-is-unsafe-in-pregnancy-fact-or-fable-scientific-evaluation-of-a-common-belief-in-some-parts-of-asia-using-a-rat-model/D07C5CC7993552C35D68A5AB770C19EF
+
+Links checked on 19 Dec 2026. Full list: docs/kb/SOURCES.md.

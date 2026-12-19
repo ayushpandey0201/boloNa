@@ -1,6 +1,6 @@
 # After delivery: mother's recovery (Prasav ke baad)
 
-Source basis: MoHFW postnatal care guidelines, the MCP card, WHO postnatal recommendations. General information.
+Sources: R1, R8, R10, R11 (full references at the end of this document). General health information from official Government of India (MoHFW/NHM) and WHO guidance; not a diagnosis.
 
 ## Normal recovery
 
@@ -21,3 +21,12 @@ A: Many mothers feel low or tearful for the first 1–2 weeks ("baby blues"). Re
 ## Family planning
 
 Talk to the ASHA worker or ANM about spacing the next pregnancy (at least 2–3 years is healthier). Free options are available at government facilities.
+
+## References (official sources)
+
+- R1. MoHFW/MWCD. Mother and Child Protection (MCP) Card, English. NHM. https://nhm.gov.in/New_Updates_2018/NHM_Components/Immunization/Guildelines_for_immunization/MCP_Card_English_version.pdf
+- R8. MoHFW. Tele-MANAS national tele mental health helpline 14416. https://telemanas.mohfw.gov.in/ ; PIB https://pib.gov.in/PressReleasePage.aspx?PRID=1866498
+- R10. WHO. Recommendations on maternal and newborn care for a positive postnatal experience (2022). https://www.who.int/publications/i/item/9789240045989
+- R11. WHO. Pregnancy, childbirth, postpartum and newborn care: a guide for essential practice, 3rd ed. https://www.who.int/publications/i/item/9789241549356
+
+Links checked on 19 Dec 2026. Full list: docs/kb/SOURCES.md.

@@ -1,6 +1,6 @@
 # Newborn care (Navjaat shishu ki dekhbhaal)
 
-Source basis: MoHFW Home-Based Newborn Care (HBNC), the MCP card, WHO and UNICEF breastfeeding guidance. General information.
+Sources: R1, R4, R10, R12, R13 (full references at the end of this document). General health information from official Government of India (MoHFW/NHM) and WHO guidance; not a diagnosis.
 
 ## Breastfeeding
 
@@ -38,3 +38,13 @@ At birth: BCG, OPV-0 and Hepatitis B. Then at 6, 10 and 14 weeks and later as pe
 ## Newborn danger signs
 
 Not feeding, very sleepy or limp, fast breathing, fever or a cold body, yellow palms or soles, fits, or pus around the cord. Take the baby to hospital now and call 102.
+
+## References (official sources)
+
+- R1. MoHFW/MWCD. Mother and Child Protection (MCP) Card, English. NHM. https://nhm.gov.in/New_Updates_2018/NHM_Components/Immunization/Guildelines_for_immunization/MCP_Card_English_version.pdf
+- R4. NHSRC (MoHFW). Operational Guidelines for Maternal and Newborn Health. https://nhsrcindia.org/sites/default/files/2021-04/Operational%20Guidelines%20for%20Maternal%20Newborn%20Health.pdf
+- R10. WHO. Recommendations on maternal and newborn care for a positive postnatal experience (2022). https://www.who.int/publications/i/item/9789240045989
+- R12. WHO. Infant and young child feeding, fact sheet. https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding
+- R13. US CDC, Infant botulism https://www.cdc.gov/botulism/infant-botulism.html ; MSU Extension, Why you should avoid feeding honey to an infant https://www.canr.msu.edu/news/babies_and_honey_dont_go_together
+
+Links checked on 19 Dec 2026. Full list: docs/kb/SOURCES.md.

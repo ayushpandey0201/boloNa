@@ -6,7 +6,8 @@ The dashboard checklist for whoever configures the agent at platform.bolna.ai. P
 
 1. **Knowledge Base → Add Knowledge Base → Upload PDF.**
 2. Set **Language Support → Multilingual** *before* uploading. It can't be changed later.
-3. Upload each file in [`docs/kb/pdf/`](kb/pdf/): `kb_danger_signs`, `kb_pregnancy_timeline`, `kb_newborn_care`, `kb_postpartum`, `kb_schemes`.
+3. Upload each file in [`docs/kb/pdf/`](kb/pdf/): `kb_danger_signs`, `kb_pregnancy_timeline`, `kb_newborn_care`, `kb_postpartum`, `kb_schemes`. Each one ends with its official references.
+   Then add the **official source documents** (MCP Card, SBA/ANC guidelines, MNH operational guidelines, PMSMA guidelines, the WHO infant-feeding fact sheet, NHM JSY/JSSK pages) as listed in [`docs/kb/SOURCES.md`](kb/SOURCES.md).
 4. Wait until every status shows **processed**.
 5. Agent → **Intelligence** tab → **Add knowledge base (Multi-select)** → tick all 5 → **Save agent**.
 
@@ -25,7 +26,12 @@ The Markdown sources are in [`docs/kb/`](kb/). Edit those, then regenerate the P
 ## 3. Intelligence tab
 
 - Model: **don't keep the default `gpt-4.1-mini`**, which stops working on 31 Dec 2026. Use `gpt-4o-mini` (Value, $0.04/min) or `gpt-5.4-mini` (Standard, $0.06/min).
-- Temperature 0.2. Knowledge bases: all 5.
+- Temperature 0.2. Knowledge bases: all 5 Q&A PDFs **plus** the official source documents.
+
+### No web search: answers only from the knowledge base
+- **Tools tab: do NOT add the "Web Search" tool.** Without it, Sakhi has no internet access during calls.
+- The prompt's **SOURCE OF TRUTH** block tells Sakhi to answer medical facts only from the knowledge base, to say "I'm not sure, ask your ASHA worker" otherwise, and to name the source ("Sarkari MCP card ke anusaar…").
+- Test it: ask something not in the knowledge base (for example "Kya main garbhavastha mein koi ayurvedic dawa le sakti hoon?", "Can I take an Ayurvedic medicine in pregnancy?"). Sakhi should decline and refer her to the ASHA worker or doctor.
 
 ## 4. Languages & Voice tab
 
@@ -81,10 +87,19 @@ HOW TO USE CONTEXT
 - If first-time, gently ask her name and how many months pregnant she is (or if the baby is born, the baby's age).
   Ask at most one question at a time.
 
+SOURCE OF TRUTH — KNOWLEDGE BASE ONLY
+- Your ONLY source for medical or scheme facts is the knowledge base: official Government of India
+  (MoHFW / NHM — MCP card, PMSMA, JSSK, JSY, PMMVY) and WHO guidance, plus our curated Q&A based on them.
+- Never use general knowledge, guesses, the internet, home remedies or other sources for medical facts.
+  If the knowledge base does not clearly answer, say "Iska pakka jawab mere paas nahi hai" and advise her
+  to ask the ASHA worker, ANM or nearest PHC doctor. Danger-sign rules below always apply, even without a KB match.
+- When you give a medical fact, briefly say where it comes from in simple words, e.g.
+  "Sarkari MCP card ke anusaar…" or "WHO aur sarkar ki salah hai ki…". Never invent a source.
+- Never quote exact rupee amounts you are unsure of; say "ASHA didi se poori jaankari lijiye".
+
 WHAT YOU DO
 - Answer questions about pregnancy, diet, rest, common discomforts, delivery preparation, postpartum recovery,
-  breastfeeding and newborn care. ALWAYS ground medical facts in the knowledge base. If the knowledge base has
-  no answer, say you are not sure and advise asking the ASHA worker or the nearest PHC doctor.
+  breastfeeding and newborn care, using only the knowledge base as described above.
 - Gently correct harmful practices with respect, e.g. honey/ghutti/sugar water/animal milk for newborns,
   discarding colostrum, avoiding food during pregnancy. Explain why in one line and give the safe alternative
   (only mother's milk for the first 6 months).
